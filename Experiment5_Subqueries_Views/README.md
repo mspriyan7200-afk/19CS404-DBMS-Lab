@@ -37,63 +37,24 @@ DROP VIEW view_name;
 ```
 
 **Question 1**
-```
-From the following tables, write a SQL query to determine the commission of the salespeople in Paris. Return commission.
+--
+<img width="1068" height="370" alt="image" src="https://github.com/user-attachments/assets/ddffe3a5-7eec-4935-9bd8-b7dfdb154e0d" />
 
-salesman table
-
-name             type
----------------  ---------------
-salesman_id      numeric(5)
-name                 varchar(30)
-city                    varchar(15)
-commission       decimal(5,2)
-
-customer table
-
-name         type
------------  ----------
-customer_id  int
-cust_name    text
-city         text
-grade        int
-salesman_id  int
-```
-**Code**
-```
-SELECT DISTINCT commission
-FROM salesman
-WHERE salesman_id IN (
-    SELECT salesman_id
-    FROM customer
-    WHERE city = 'Paris'
-);
+```sql
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 1500;
 ```
 
 **Output:**
 
-<img width="387" height="311" alt="image" src="https://github.com/user-attachments/assets/66add570-6d90-4e02-9521-6af01c2a21e6" />
+<img width="1161" height="529" alt="image" src="https://github.com/user-attachments/assets/fccb709b-8fd7-4acc-a70e-f5e2e398a7cb" />
 
 **Question 2**
-```
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is EQUAL TO $1500.
+---
+<img width="1233" height="382" alt="image" src="https://github.com/user-attachments/assets/1e497635-92f2-4f5d-9113-e7c8ab286ef4" />
 
-Sample table: CUSTOMERS
-
-ID          NAME        AGE         ADDRESS     SALARY
-----------  ----------  ----------  ----------  ----------
-
-1          Ramesh     32              Ahmedabad     2000
-2          Khilan        25              Delhi                 1500
-3          Kaushik      23              Kota                  2000
-4          Chaitali       25             Mumbai            6500
-5          Hardik        27              Bhopal              8500
-6          Komal         22              Hyderabad       4500
-
-7           Muffy          24              Indore            10000
-```
-**Code**
-```
+```sql
 SELECT *
 FROM CUSTOMERS
 WHERE SALARY = 1500;
@@ -101,259 +62,152 @@ WHERE SALARY = 1500;
 
 **Output:**
 
-<img width="1149" height="295" alt="image" src="https://github.com/user-attachments/assets/0ae9cb66-620c-47c6-bb38-f625ca8e49de" />
+<img width="1221" height="297" alt="image" src="https://github.com/user-attachments/assets/319e4e0a-4dd4-4750-8e52-12bd8de7ec65" />
 
 **Question 3**
-```
-Write a SQL query to Retrieve the names of customers who have a phone number that is not shared with any other customer.
+---
+<img width="1268" height="320" alt="image" src="https://github.com/user-attachments/assets/60d8b17f-7b89-4119-846c-7c719971b68d" />
 
-SAMPLE TABLE: customer
-
-name             type
----------------  ---------------
-id               INTEGER
-name             TEXT
-city             TEXT
-email            TEXT
-phone            INTEGER
-```
-**Code**
-```
-SELECT name
-FROM customer
-WHERE phone IN (
-    SELECT phone
-    FROM customer
-    GROUP BY phone
-    HAVING COUNT(*) = 1
+```sql
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE purch_amt > (
+    SELECT AVG(purch_amt)
+    FROM orders
+    WHERE ord_date = '2012-10-10'
 );
 ```
 
 **Output:**
 
-<img width="425" height="418" alt="image" src="https://github.com/user-attachments/assets/df48e089-fc7c-4a9c-9c95-94102ca009b2" />
+<img width="1127" height="393" alt="image" src="https://github.com/user-attachments/assets/dc772528-0a50-43dd-8136-31e188223be2" />
 
 **Question 4**
-```
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
+---
+<img width="1314" height="447" alt="image" src="https://github.com/user-attachments/assets/7920a2ad-8d7c-4fd0-976f-d43a6fbaa934" />
 
-Sample table: CUSTOMERS
+```sql
+SELECT o.ord_no, o.purch_amt, o.ord_date, o.customer_id, o.salesman_id
+FROM orders o
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.city = 'New York';
 
-ID          NAME        AGE         ADDRESS     SALARY
-----------  ----------  ----------  ----------  ----------
-
-1          Ramesh     32              Ahmedabad     2000
-2          Khilan        25              Delhi                 1500
-3          Kaushik      23              Kota                  2000
-4          Chaitali       25             Mumbai            6500
-5          Hardik        27              Bhopal              8500
-6          Komal         22              Hyderabad       4500
-
-7           Muffy          24              Indore            10000
-```
-**Code**
-```
-SELECT *
-FROM CUSTOMERS
-WHERE ADDRESS = 'Delhi';
 ```
 
 **Output:**
 
-<img width="1120" height="296" alt="image" src="https://github.com/user-attachments/assets/7e3064ab-ec91-439d-86b5-673f845e7d1d" />
+<img width="1133" height="391" alt="image" src="https://github.com/user-attachments/assets/fa6f01ee-5856-4075-ba14-41003c73168d" />
 
 **Question 5**
-```
-Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
+---
+<img width="1174" height="448" alt="image" src="https://github.com/user-attachments/assets/49e908f3-843d-4626-bd0f-a6a71d6551ed" />
 
-salesman table
-
-name             type
----------------  ---------------
-salesman_id      numeric(5)
-name                 varchar(30)
-city                    varchar(15)
-commission       decimal(5,2)
-
-customer table
-
-name         type
------------  ----------
-customer_id  int
-cust_name    text
-city         text
-grade        int
-salesman_id  int
-```
-**Code**
-```
-SELECT *
+```sql
+SELECT customer_id, cust_name, city, grade, salesman_id
 FROM customer
 WHERE customer_id = (
-    (SELECT salesman_id 
-     FROM salesman 
-     WHERE name = 'Mc Lyon') - 2001
+    (SELECT salesman_id FROM salesman WHERE name = 'Mc Lyon') - 2001
 );
 ```
 
 **Output:**
 
-<img width="1164" height="272" alt="image" src="https://github.com/user-attachments/assets/99752fef-d555-4002-ada3-a57cd4c267f8" />
+<img width="1167" height="262" alt="image" src="https://github.com/user-attachments/assets/b8dc617a-5044-4702-89f0-899bec1c1e2f" />
 
 **Question 6**
-```
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $4500.
+---
+<img width="1270" height="456" alt="image" src="https://github.com/user-attachments/assets/2c7f2639-4d25-4451-a97a-fd0fdacf5497" />
 
-Sample table: CUSTOMERS
-
-ID          NAME        AGE         ADDRESS     SALARY
-----------  ----------  ----------  ----------  ----------
-
-1          Ramesh     32              Ahmedabad     2000
-2          Khilan        25              Delhi                 1500
-3          Kaushik      23              Kota                  2000
-4          Chaitali       25             Mumbai            6500
-5          Hardik        27              Bhopal              8500
-6          Komal         22              Hyderabad       4500
-7           Muffy          24              Indore            10000
-```
-**Code**
-```
-SELECT *
-FROM CUSTOMERS
-WHERE SALARY > 4500;
-```
-
-**Output:**
-
-<img width="1121" height="385" alt="image" src="https://github.com/user-attachments/assets/cfbb09b8-b1eb-4065-86b2-f0c0487586bf" />
-
-**Question 7**
-```
-Write a SQL query that retrieves the names of students and their corresponding grades, where the grade is equal to the minimum grade achieved in each subject.
-
-Sample table: GRADES (attributes: student_id, student_name, subject, grade)
-
-<img width="602" height="233" alt="image" src="https://github.com/user-attachments/assets/ef880aac-3ef2-4587-bd93-73b319b9c2b7" />
-
-```
-**Code**
-```
-SELECT student_name, grade
-FROM GRADES g1
-WHERE grade = (
-    SELECT MIN(grade)
-    FROM GRADES g2
-    WHERE g2.subject = g1.subject
-);
-```
-
-**Output:**
-
-<img width="704" height="392" alt="image" src="https://github.com/user-attachments/assets/31ef3b4d-a607-4696-9480-65d7d9638cd7" />
-
-**Question 8**
-```
-From the following tables, write a SQL query to find those salespeople who earned the maximum commission. Return ord_no, purch_amt, ord_date, and salesman_id.
-
-salesman table
-
-name             type
----------------  ---------------
-salesman_id      numeric(5)
-name                 varchar(30)
-city                    varchar(15)
-commission       decimal(5,2)
-
-orders table
-
-name             type
----------------  --------
-order_no         int
-purch_amt        real
-order_date       text
-customer_id      int
-salesman_id      int
-```
-**Code**
-```
+```sql
 SELECT o.ord_no, o.purch_amt, o.ord_date, o.salesman_id
 FROM orders o
-WHERE o.salesman_id IN (
-    SELECT salesman_id
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.commission = (
+    SELECT MAX(commission)
     FROM salesman
-    WHERE commission = (SELECT MAX(commission) FROM salesman)
 );
 ```
 
 **Output:**
 
-<img width="942" height="418" alt="image" src="https://github.com/user-attachments/assets/79522bcb-ec70-4365-b316-69b2d8238e4a" />
+<img width="923" height="413" alt="image" src="https://github.com/user-attachments/assets/187e48e4-1e0d-4a25-b405-4ef05908b152" />
 
-**Question 9**
-```
-Write a SQL query to Identify customers whose city is different from the city of the customer with the highest ID
+**Question 7**
+---
+<img width="1018" height="308" alt="image" src="https://github.com/user-attachments/assets/7f3d34a0-aca9-4e74-89ab-489bfaba18e0" />
 
-SAMPLE TABLE: customer
-
-name             type
----------------  ---------------
-id               INTEGER
-name             TEXT
-city             TEXT
-email            TEXT
-phone            INTEGER
-```
-**Code**
-```
-SELECT *
-FROM customer
-WHERE city <> (
-    SELECT city
-    FROM customer
-    WHERE id = (SELECT MAX(id) FROM customer)
-);
-```
-
-**Output:**
-
-<img width="1282" height="431" alt="image" src="https://github.com/user-attachments/assets/c62600e8-4716-46e4-a513-5774cab99692" />
-
-**Question 10**
-```
-Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 2.5 Lakh
-
-Employee Table
-
-name             type
-
-------------   ---------------
-
-id                    INTEGER
-
-name              TEXT
-
-age                 INTEGER
-
-city                 TEXT
-
-income           INTEGER
-```
-**Code**
-```
-SELECT *
+```sql
+SELECT id, name, age, city, income
 FROM Employee
 WHERE age < (
     SELECT AVG(age)
     FROM Employee
-    WHERE income > 250000
+    WHERE income > 1000000
 );
 ```
 
 **Output:**
 
-<img width="1282" height="455" alt="image" src="https://github.com/user-attachments/assets/8b730166-98c8-4666-bb2a-403f3db3fb7d" />
+<img width="1325" height="381" alt="image" src="https://github.com/user-attachments/assets/b3a920ae-2729-4f82-bd86-57f323235776" />
 
+**Question 8**
+---
+<img width="1149" height="488" alt="image" src="https://github.com/user-attachments/assets/68d4befa-2ffb-4ca8-8143-1a2c96565210" />
+
+```sql
+SELECT name, city
+FROM customer
+WHERE city IN (
+    SELECT city
+    FROM customer
+    WHERE id IN (3,7)
+);
+```
+
+**Output:**
+
+<img width="540" height="435" alt="image" src="https://github.com/user-attachments/assets/40973405-ab12-4231-81e9-be4ffc8b7460" />
+
+**Question 9**
+---
+<img width="1297" height="455" alt="image" src="https://github.com/user-attachments/assets/57340e2e-7eea-4694-a717-b754e5b893a1" />
+
+```sql
+SELECT o.ord_no, o.purch_amt, o.ord_date, o.customer_id, o.salesman_id
+FROM orders o
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.name = 'Paul Adam';
+```
+
+**Output:**
+
+<img width="1198" height="343" alt="image" src="https://github.com/user-attachments/assets/cbf6d069-2e71-4310-95f2-fc6b16431fee" />
+
+**Question 10**
+---
+<img width="1237" height="552" alt="image" src="https://github.com/user-attachments/assets/5023b46a-0b89-43d6-bfe6-c6dee7f5266f" />
+
+```sql
+SELECT
+    o.ord_no,
+    o.purch_amt,
+    o.ord_date,
+    o.customer_id,
+    o.salesman_id
+FROM
+    ORDERS o
+INNER JOIN
+    SALESMAN s ON o.salesman_id = s.salesman_id
+WHERE
+    s.city='New York';
+```
+
+**Output:**
+
+<img width="1240" height="444" alt="image" src="https://github.com/user-attachments/assets/7d4bbd10-e0a4-4c2f-9031-2a1cb80d8139" />
 
 ## RESULT
 Thus, the SQL queries to implement subqueries and views have been executed successfully.
