@@ -22,7 +22,7 @@ SELECT AGG_FUNC(column_name) FROM table_name WHERE condition;
 Groups records with the same values in specified columns.
 **Syntax:**
 ```sql
-SELECT column_name, AGG_FUNC(column_name) 
+SELECT column_name, AGG_FUNC(column_name)
 FROM table_name
 GROUP BY column_name;
 ```
@@ -37,220 +37,165 @@ HAVING condition;
 ```
 
 **Question 1**
-```
-How many medical records does each doctor have?
 
-Sample table:MedicalRecords Table
+![Screenshot 2025-04-29 130929](https://github.com/user-attachments/assets/36ff204e-3f8b-416d-82fe-eb1d8f89b143)
 
-<img width="1089" height="164" alt="image" src="https://github.com/user-attachments/assets/8dff1eef-e045-4380-b1b9-c71a91376aa2" />
 
+```sql
+select date(AppointmentDateTime) as AppointmentDate, count(*) as  TotalAppointments
+from Appointments
+group by AppointmentDate;
 ```
-**Code**
-```
-SELECT DoctorID,COUNT(*) AS TotalRecords
-FROM MedicalRecords
-GROUP BY DoctorID;
-```
+
 **Output:**
+![Screenshot 2025-04-29 131010](https://github.com/user-attachments/assets/47d1740e-89ab-4a74-b978-2dd156b5452a)
 
-<img width="570" height="559" alt="image" src="https://github.com/user-attachments/assets/272a92a4-4a01-4410-8aae-69a09f5a0b6e" />
 
 **Question 2**
-```
-How many prescriptions were written in each frequency category (e.g., once daily, twice daily)?
 
-Sample tablePrescriptions Table
+![Screenshot 2025-04-29 131505](https://github.com/user-attachments/assets/458094fb-3ec1-464b-a0b1-0e599bf83844)
 
-<img width="1082" height="154" alt="image" src="https://github.com/user-attachments/assets/47af0123-f601-4d55-b9be-b659cd54f422" />
 
+```sql
+select name,email,length(email) as  min_email_length
+from customer
+order by length(email)
+limit 1;
 ```
-**Code**
-```
-SELECT Frequency,COUNT(*) AS TotalPrescriptions
-FROM Prescriptions
-GROUP BY Frequency;
-```
+
 **Output:**
+![Screenshot 2025-04-29 131514](https://github.com/user-attachments/assets/7ff52baa-ed62-4bbd-8ecd-103d7fc949f4)
 
-<img width="709" height="477" alt="image" src="https://github.com/user-attachments/assets/ac8ca2ae-a369-4916-936e-0ce031685f7d" />
 
 **Question 3**
-```
-What is the total number of appointments scheduled by each doctor?
 
-Sample table:Appointments Table
+![Screenshot 2025-04-29 131558](https://github.com/user-attachments/assets/d054f243-ab5a-49e1-bdd9-071c29ff5199)
 
-<img width="998" height="163" alt="image" src="https://github.com/user-attachments/assets/60ba2c23-7273-4b32-be35-7d7ea0b7d066" />
 
+```sql
+select avg(length(email)) as avg_email_length
+from customer
+order by length(email)
+limit 1;
 ```
-**Code**
-```
-SELECT DoctorID,COUNT(*) AS TotalAppointments
-FROM Appointments
-GROUP BY DoctorID;
-```
+
 **Output:**
+![Screenshot 2025-04-29 131605](https://github.com/user-attachments/assets/c279b3db-a9e8-4dcf-b38a-cd467996b4f9)
 
-<img width="651" height="562" alt="image" src="https://github.com/user-attachments/assets/f74947bc-ab50-436b-a7a5-d7ea71c36869" />
 
 **Question 4**
+
+![Screenshot 2025-04-29 131915](https://github.com/user-attachments/assets/08bb463d-4280-40ab-9aa0-44359d76ce0a)
+
+
+```sql
+select sum(purch_amt) as TOTAL
+from orders
+
 ```
-Write a SQL query to count the number of customers. Return number of customers.
 
-Sample table: customer
-
-customer_id |   cust_name    |    city    | grade | salesman_id 
-
--------------+----------------+------------+-------+-------------
-
-        3002 | Nick Rimando   | New York   |   100 |        5001
-
-        3007 | Brad Davis     | New York   |   200 |        5001
-
-        3005 | Graham Zusi    | California |   200 |        5002
-```
-**Code**
-```
-SELECT COUNT(cust_name) AS COUNT
-FROM customer;
-```
 **Output:**
 
-<img width="337" height="286" alt="image" src="https://github.com/user-attachments/assets/d0b7937d-6caa-4eaf-865a-f01554b947d2" />
+![Screenshot 2025-04-29 131922](https://github.com/user-attachments/assets/2eaa2a23-41eb-4ebe-874d-f3cb8da408dc)
 
 **Question 5**
+
+![Screenshot 2025-04-29 132020](https://github.com/user-attachments/assets/dac02082-7b58-437f-b882-6a4a8577855e)
+
+
+```sql
+select jdate,MIN(workhour)
+from employee1
+group by jdate
+having MIN(workhour) <10 ;
 ```
-Write a SQL query to find the minimum purchase amount.
 
-Sample table: orders
-
-ord_no      purch_amt   ord_date    customer_id  salesman_id
-
-----------  ----------  ----------  -----------  -----------
-
-70001       150.5       2012-10-05  3005         5002
-
-70009       270.65      2012-09-10  3001         5005
-
-70002       65.26       2012-10-05  3002         5001
-```
-**Code**
-```
-SELECT MIN(purch_amt) AS MINIMUM
-FROM orders;
-```
 **Output:**
 
-<img width="369" height="279" alt="image" src="https://github.com/user-attachments/assets/df6a5804-0c08-4885-bd90-58321df5f174" />
+![Screenshot 2025-04-29 132028](https://github.com/user-attachments/assets/7fb2af83-d2fc-4b63-afdc-155a15b9ed1f)
+
 
 **Question 6**
-```
-Write a SQL query to find the youngest employee in the company?
 
-Table: employee
+![Screenshot 2025-04-29 132154](https://github.com/user-attachments/assets/60415fd3-634c-495a-8976-6e0c69331fc7)
 
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-age         INTEGER
-city        TEXT
-income      INTEGER
+
+```sql
+select max(purch_amt) as MAXIMUM
+from orders
+order by purch_amt;
 ```
-**Code**
-```
-SELECT name AS Employee_Name,age AS Age
-FROM employee
-ORDER BY age ASC
-LIMIT 1;
-```
+
 **Output:**
 
-<img width="672" height="287" alt="image" src="https://github.com/user-attachments/assets/beba32c1-ea85-4b09-967a-e487a815df94" />
+![Screenshot 2025-04-29 132200](https://github.com/user-attachments/assets/7856ad29-281c-46cd-b4cf-9b0317ccaaa3)
+
 
 **Question 7**
-```
-Write a SQL query to find the average length of names for people living in Chennai?
 
-Table: customer
+![Screenshot 2025-04-29 132439](https://github.com/user-attachments/assets/69505d3d-ec33-4ddb-ad2a-bc32a6897b2d)
 
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT   
-city        TEXT
-email       TEXT
-phone       INTEGER
+
+```sql
+select address,AVG(salary)
+from customer1
+group by address
+having avg(salary) > 5000
 ```
-**Code**
-```
-SELECT AVG(LENGTH(name)) AS avg_name_length
-FROM customer
-WHERE city='Chennai';
-```
+
 **Output:**
 
-<img width="437" height="280" alt="image" src="https://github.com/user-attachments/assets/b05b5542-8e3e-4d5e-ae5c-ceef7f35270d" />
+![Screenshot 2025-04-29 132444](https://github.com/user-attachments/assets/2b6c1fe5-e596-478e-9bf8-6815e4b0244c)
+
 
 **Question 8**
-```
-Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the average work hours for each date, and excludes dates where the average work hour is not less than 10.
 
-Sample table: employee1
+![Screenshot 2025-04-29 132528](https://github.com/user-attachments/assets/338964ef-b49c-4a0c-8da4-e748cfac32a8)
 
-<img width="1031" height="203" alt="image" src="https://github.com/user-attachments/assets/bf199a83-feb3-40cf-863f-263b641445a2" />
 
+```sql
+select category_id,count(product_name)
+from products
+group by category_id
+having min(category_id) <3
 ```
-**Code**
-```
-SELECT jdate,AVG(workhour)
-FROM employee1
-GROUP BY jdate
-HAVING AVG(workhour)<10;
-```
+
 **Output:**
 
-<img width="590" height="305" alt="image" src="https://github.com/user-attachments/assets/0dc5314f-4639-4355-ba2f-6071497e9e87" />
+![Screenshot 2025-04-29 132540](https://github.com/user-attachments/assets/10b3464b-e56c-47a0-97e5-9c196fbbfc27)
+
 
 **Question 9**
-```
-Write the SQL query that achieves the grouping of data by occupation, calculates the total work hours for each occupation, and excludes occupations where the total work hour sum is not greater than 20.
 
-Sample table: employee1
+![Screenshot 2025-04-29 132654](https://github.com/user-attachments/assets/475ab1a2-c99e-491c-8eaf-59d85ffe746d)
 
-<img width="1031" height="203" alt="image" src="https://github.com/user-attachments/assets/6c8b066d-6c05-4a62-a324-585d562394b0" />
 
+```sql
+select sum(inventory) as total
+from fruits
+where unit ='LB'
 ```
-**Code**
-```
-SELECT occupation,SUM(workhour)
-FROM employee1
-GROUP BY occupation
-HAVING SUM(workhour)>20;
-```
+
 **Output:**
 
-<img width="573" height="417" alt="image" src="https://github.com/user-attachments/assets/3c56f97e-0d3f-4b84-9878-199cb2f328bb" />
+![Screenshot 2025-04-29 132659](https://github.com/user-attachments/assets/6a62558f-388d-4e8c-ba0b-8b2802c8642d)
+
 
 **Question 10**
-```
-Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the average age for each group, and excludes groups where the average age is not less than 24.
 
-Sample table: customer1
+![Screenshot 2025-04-29 133000](https://github.com/user-attachments/assets/31812179-ff28-4a67-ae56-1348dbb07d93)
 
-<img width="992" height="173" alt="image" src="https://github.com/user-attachments/assets/dc79fda8-5891-4782-8c15-a83661ecdf67" />
+
+```sql
+select count(distinct salesman_id) as COUNT
+from orders
 
 ```
-**Code**
-```
-SELECT (age/5)*5 AS age_group,AVG(age)
-FROM customer1
-GROUP BY (age/5)*5
-HAVING AVG(age)<24;
-```
+
 **Output:**
 
-<img width="542" height="280" alt="image" src="https://github.com/user-attachments/assets/9efd4cfc-0811-4f83-a741-c217c4b0ce50" />
+![Screenshot 2025-04-29 133004](https://github.com/user-attachments/assets/a87afd7f-b9d4-45fa-a6ea-86cd136bd9fd)
+
 
 
 ## RESULT
